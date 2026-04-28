@@ -1,12 +1,16 @@
+# Module de nettoyage et prétraitement des textes des offres d'emploi
+# Utilise spaCy pour la tokenisation et la lemmatisation en français
 import pandas as pd
 import re
 import html
 import spacy
 from bs4 import BeautifulSoup
 
+# Chargement du modèle spaCy français pour le traitement NLP
 nlp = spacy.load("fr_core_news_sm")
 
 
+# Nettoie un texte en supprimant HTML, caractères spéciaux et normalisant les espaces
 def nettoyer_texte(texte):
     if pd.isna(texte):
         return ""
@@ -27,6 +31,7 @@ def nettoyer_texte(texte):
     return texte.strip().lower()
 
 
+# Prétraite le texte : tokenisation, suppression des stop words et lemmatisation
 def pretraiter_texte(texte):
     doc = nlp(texte)
 
@@ -39,17 +44,17 @@ def pretraiter_texte(texte):
     return " ".join(tokens)
 
 
-# Charger le dataset brut (JSON avec les descriptions)
-df = pd.read_json("projet_emploi/data/brutes/offres_details.json")
+# Chargement du fichier JSON contenant les descriptions brutes des offres
+df = pd.read_json("data/brutes/offres_details.json")
 
-# Nettoyage de la colonne description
+# Application du nettoyage sur la colonne description
 df["description_nettoyee"] = df["description"].apply(nettoyer_texte)
 
-# Tokenisation + suppression stop words + lemmatisation
+# Prétraitement NLP : tokenisation, suppression des stop words et lemmatisation
 df["description_tokens"] = df["description_nettoyee"].apply(pretraiter_texte)
 
-# Sauvegarde
-df.to_csv("projet_emploi/data/nettoyees/offres_nettoyees.csv", index=False, encoding="utf-8-sig")
+# Sauvegarde du dataset nettoyé au format CSV
+df.to_csv("data/nettoyees/offres_nettoyees.csv", index=False, encoding="utf-8-sig")
 
 print("Nettoyage terminé.")
 print("Fichier créé : data/nettoyees/offres_nettoyees.csv")
