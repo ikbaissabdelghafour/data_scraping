@@ -7,16 +7,10 @@ import requests
 import random
 import os
 from urllib.parse import urljoin
+from config import BASE_URL, SEARCH_URL, HEADERS_EMPLOI
 
-# URL de base du site emploi.ma
-BASE_URL = "https://www.emploi.ma"
-# URL de la page de recherche d'emplois
-SEARCH_URL = "https://www.emploi.ma/recherche-jobs-maroc/"
-
-# En-têtes HTTP pour simuler un navigateur moderne
-headers = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36 Edg/120.0"
-}
+# Utiliser l'alias pour la compatibilité avec le code existant
+headers = HEADERS_EMPLOI
 
 
 # Récupère le contenu HTML d'une page web

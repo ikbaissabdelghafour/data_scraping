@@ -8,15 +8,7 @@ import time
 import random
 import re
 from tqdm import tqdm
-# En-têtes HTTP pour simuler un navigateur et éviter le blocage
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; StudentProject/1.0)"
-}
- 
-# Chemin du fichier CSV contenant les URLs des offres à scraper
-INPUT_CSV = "data/brutes/urls_offres.csv"
-# Chemin de sortie pour le fichier JSON avec les détails extraits
-OUTPUT_JSON = "data/brutes/offres_details.json"
+from config import HEADERS, INPUT_CSV, OUTPUT_JSON
  
  
 # Nettoie un texte en supprimant les espaces superflus

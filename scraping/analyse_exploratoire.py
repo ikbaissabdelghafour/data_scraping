@@ -8,10 +8,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from wordcloud import WordCloud
 from collections import Counter
-
-INPUT_JSON = "projet_emploi/data/brutes/offres_details.json"
-OUTPUT_DIR = "projet_emploi/data/analysees"
-RAPPORT_DIR = "projet_emploi/rapports"
+from config import INPUT_JSON, OUTPUT_DIR, RAPPORT_DIR
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 os.makedirs(RAPPORT_DIR, exist_ok=True)
